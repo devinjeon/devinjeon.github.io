@@ -27,8 +27,11 @@ p {
     text-align: center;
 }
 
-a:hover, a.active, a:active, .show > a.dropdown-toggle {
-    text-decoration:none;
+a:hover,
+a.active,
+a:active,
+.show>a.dropdown-toggle {
+    text-decoration: none;
 }
 
 #outer {
@@ -63,7 +66,10 @@ a:hover, a.active, a:active, .show > a.dropdown-toggle {
     background-color: transparent;
 }
 
-.link-resume:hover, .link-resume.active, .link-resume:active, .show > .link-resume.dropdown-toggle {
+.link-resume:hover,
+.link-resume.active,
+.link-resume:active,
+.show>.link-resume.dropdown-toggle {
     color: #fff;
     background-color: #3d884d;
     border-color: #77ab82;
@@ -74,7 +80,10 @@ a:hover, a.active, a:active, .show > a.dropdown-toggle {
     background-color: transparent;
 }
 
-.link-linkedin:hover, .link-linkedin.active, .link-linkedin:active, .show > .link-linkedin.dropdown-toggle {
+.link-linkedin:hover,
+.link-linkedin.active,
+.link-linkedin:active,
+.show>.link-linkedin.dropdown-toggle {
     color: #fff;
     background-color: #0077b5;
     border-color: #00a0dc;
@@ -85,7 +94,10 @@ a:hover, a.active, a:active, .show > a.dropdown-toggle {
     background-color: transparent;
 }
 
-.link-github:hover, .link-github.active, .link-github:active, .show > .link-github.dropdown-toggle {
+.link-github:hover,
+.link-github.active,
+.link-github:active,
+.show>.link-github.dropdown-toggle {
     color: #fafbfc;
     background-color: #393e42;
     border-color: #7F8387;
@@ -96,7 +108,10 @@ a:hover, a.active, a:active, .show > a.dropdown-toggle {
     background-color: transparent;
 }
 
-.link-blog:hover, .link-blog.active, .link-blog:active, .show > .link-blog.dropdown-toggle {
+.link-blog:hover,
+.link-blog.active,
+.link-blog:active,
+.show>.link-blog.dropdown-toggle {
     color: #fff;
     background-color: #3db39e;
     border-color: #57b5a4;

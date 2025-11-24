@@ -1,57 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <link rel="shortcut icon" href="favicon.png">
-        <title>Hyojun Jeon</title>
-        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css"
-                               integrity="sha384-/Y6pD6FV/Vv2HJnA6t+vslU6fwYXjCFtcEpHbNJ0lyAFsXTsjBbfaDjzALeQsN6M" crossorigin="anonymous">
-        <link href="https://fonts.googleapis.com/css?family=Work+Sans" rel="stylesheet">
-        <link href='static/index.css' rel='stylesheet'>
-        <script>
-            (function (i, s, o, g, r, a, m) {
-                i['GoogleAnalyticsObject'] = r;
-                i[r] = i[r] || function () {
-                    (i[r].q = i[r].q || []).push(arguments)
-                }, i[r].l = 1 * new Date();
-                a = s.createElement(o),
-                    m = s.getElementsByTagName(o)[0];
-                a.async = 1;
-                a.src = g;
-                m.parentNode.insertBefore(a, m)
-            })(window, document, 'script', 'https://www.google-analytics.com/analytics.js', 'ga');
 
-            ga('create', 'UA-102595820-3', 'auto');
-            ga('send', 'pageview');
-        </script>
-    </head>
-    <body>
-        <div id="outer">
-            <section>
-                <h1>Hyojun Jeon</h1>
-                <p>Contact &mdash; <a href="mailto:jeon@hyojun.me" class="mail">jeon@hyojun.me</a></p>
-                <ul class="links">
-                    <li>
-                        <a href="https://hyojun.me/~resume" class="link link-resume">Résumé</a>
-                    </li>
-                    <li>
-                        <a href="https://www.linkedin.com/in/devinjeon" class="link link-linkedin">LinkedIn</a>
-                    </li>
-                    <li>
-                        <a href="https://github.com/devinjeon/" class="link link-github">GitHub</a>
-                    </li>
-                    <li>
-                        <a href="https://blog.hyojun.me" class="link link-blog">Blog</a>
-                    </li>
-                </ul>
-            </section>
-        </div>
-        <script type="text/javascript" src="https://wcs.naver.net/wcslog.js"></script>
-        <script type="text/javascript">
-            if (!wcs_add) var wcs_add = {};
-            wcs_add["wa"] = "3c9116c5b7efc0";
-            wcs_do();
-        </script>
-    </body>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="shortcut icon" href="favicon.png">
+    <title>Hyojun Jeon</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css"
+        integrity="sha384-/Y6pD6FV/Vv2HJnA6t+vslU6fwYXjCFtcEpHbNJ0lyAFsXTsjBbfaDjzALeQsN6M" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css?family=Work+Sans" rel="stylesheet">
+    <link href='static/index.css' rel='stylesheet'>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-23YRHKVBTE"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-23YRHKVBTE');
+    </script>
+</head>
+
+<body>
+    <div id="outer">
+        <section>
+            <h1>Hyojun Jeon</h1>
+            <p>Contact &mdash; <a href="mailto:jeon@hyojun.me" class="mail">jeon@hyojun.me</a></p>
+            <ul class="links">
+                <li>
+                    <a href="https://hyojun.me/~resume" class="link link-resume">Résumé</a>
+                </li>
+                <li>
+                    <a href="https://www.linkedin.com/in/devinjeon" class="link link-linkedin">LinkedIn</a>
+                </li>
+                <li>
+                    <a href="https://github.com/devinjeon/" class="link link-github">GitHub</a>
+                </li>
+                <li>
+                    <a href="https://blog.hyojun.me" class="link link-blog">Blog</a>
+                </li>
+            </ul>
+        </section>
+    </div>
+    <script type="text/javascript" src="https://wcs.naver.net/wcslog.js"></script>
+    <script type="text/javascript">
+        if (!wcs_add) var wcs_add = {};
+        wcs_add["wa"] = "3c9116c5b7efc0";
+        wcs_do();
+    </script>
+    <script>
+        function addEvent(selector, label) {
+            var elements = document.querySelectorAll(selector);
+            for (var i = 0; i < elements.length; i++) {
+                elements[i].addEventListener('click', function () {
+                    gtag('event', 'click', {
+                        'event_category': 'outbound',
+                        'event_label': label,
+                        'transport_type': 'beacon'
+                    });
+                });
+            }
+        }
+
+        addEvent('.mail', 'email');
+        addEvent('.link-resume', 'resume');
+        addEvent('.link-linkedin', 'linkedin');
+        addEvent('.link-github', 'github');
+        addEvent('.link-blog', 'blog');
+    </script>
+</body>
+
 </html>
