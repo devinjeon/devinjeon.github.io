@@ -1,6 +1,6 @@
 # devinjeon.github.io
 
-Personal homepage at https://hyojun.me (GitHub Pages, deployed on push to `master`).
+Personal homepage at https://hyojun.me (GitHub Pages, deployed on push to `main`).
 
 - Content: `TALKS`, `DIRECTED`, `WRITING` arrays in `index.html`
 - Bump `?v=` on the stylesheet link after editing `static/index.css` (Cloudflare caches it for 4h)
