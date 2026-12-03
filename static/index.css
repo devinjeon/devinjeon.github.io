@@ -1,118 +1,496 @@
+:root {
+    --bg: #fff;
+    --fg: #222;
+    --muted: #6b6b6b;
+    --rule: #e6e6e6;
+    --link: #0058ff;
+    --link-visited: #000ec5;
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    --bg: #0b1120;
+    --fg: #e3e8f2;
+    --muted: #8b95ab;
+    --rule: #1e2840;
+    --link: #5ea2ff;
+    --link-visited: #8fa8ff;
+    color-scheme: dark;
+}
+
+html {
+    background-color: var(--bg);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+html.theme-transition,
+html.theme-transition body {
+    transition: background-color 0.4s, color 0.4s;
+}
+
 body {
-    text-align: center;
-    font-family: 'Work Sans', sans-serif;
-    color: #d9dddc;
-    background-color: #222021;
-}
-
-h1 {
-    text-align: center;
-    font-size: 40px;
-    font-weight: bold;
     margin: 0;
-    padding-bottom: 20px;
+    color: var(--fg);
+    background-color: var(--bg);
+    font-family: "Roboto", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    word-break: keep-all;
 }
 
-section {
-    margin: auto;
+/* Avoid a lone word on the last line. */
+p,
+li {
+    text-wrap: pretty;
 }
 
-ul {
-    list-style: none;
-    margin: 0px;
-    padding: 0px;
+/* Center the column both ways; taller content just scrolls. */
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+    /* Room for the duck walking along the bottom edge. */
+    padding-bottom: 3rem;
+}
+
+#wrapper {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 42rem;
+    /* Bottom margin lifts the column a little above the vertical center. */
+    margin: 0 auto 8vh;
+    padding: 4rem 1.5rem 3rem;
+}
+
+/* Profile */
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+}
+
+.profile img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    image-rendering: pixelated;
+}
+
+.profile-detail {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.4;
+}
+
+.profile-detail small {
+    font-size: 13px;
+}
+
+/* Fixed sizes so the name and e-mail keep their look when the body text shrinks. */
+.profile .name {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.icons {
+    display: flex;
+    gap: 0.5em;
+    margin-top: 0.2em;
+}
+
+.icons a,
+.icons a:visited {
+    color: var(--muted);
+}
+
+.icons a:hover {
+    color: var(--fg);
+}
+
+.icons svg {
+    display: block;
+    width: 1.1em;
+    height: 1.1em;
+}
+
+/* Sections */
+
+h2 {
+    margin: 2em 0 0.6em;
+    padding-bottom: 0.2em;
+    font-size: 1.3em;
+    font-weight: 700;
+    border-bottom: 1px solid var(--rule);
 }
 
 p {
-    text-align: center;
+    margin: 0.6em 0;
 }
 
-a:hover,
-a.active,
-a:active,
-.show>a.dropdown-toggle {
+/* Company names in their brand colors */
+
+/* Keep the brand hue but tone it down so names sit in the sentence. */
+.co {
+    white-space: nowrap;
+    filter: saturate(0.75);
+}
+
+.co-naver {
+    color: #03c75a;
+}
+
+
+ul {
+    margin: 0.6em 0;
+    padding-left: 1.4em;
+}
+
+li {
+    margin: 0.25em 0;
+}
+
+/* A bit more air between items that carry an English line. */
+li:has(> .en),
+ul.writing li:has(.en) {
+    margin: 0.5em 0;
+}
+
+a {
+    overflow-wrap: anywhere;
+}
+
+/* Directed talks: collapsible, with a quiet note */
+
+details.directed {
+    margin-top: 1.2em;
+}
+
+details.directed > summary {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4em;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+details.directed > summary::-webkit-details-marker {
+    display: none;
+}
+
+details.directed > summary::before {
+    content: "\25B8";
+    display: inline-block;
+    flex: none;
+    width: 0.6em;
+    color: var(--muted);
+    transition: transform 0.2s;
+}
+
+details.directed[open]:not(.closing) > summary::before {
+    transform: rotate(90deg);
+}
+
+details.directed > ul {
+    transition: opacity 0.35s ease;
+}
+
+details.directed.closing > ul {
+    opacity: 0;
+}
+
+details.directed[open]:not(.closing) > ul {
+    animation: fade-in 0.35s ease;
+}
+
+ul.writing li.reveal {
+    animation: fade-in 0.4s ease both;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(-3px); }
+    to { opacity: 1; transform: none; }
+}
+
+details.directed > ul {
+    margin-top: 0.3em;
+    padding-left: 2.4em;
+    font-size: 0.93em;
+}
+
+details.directed .label {
+    flex: none;
+    font-weight: 500;
+}
+
+details.directed .note {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.8em;
+    opacity: 0.8;
+}
+
+/* Writing: titles shortened until the list is clicked */
+
+ul.writing {
+    padding-left: 0;
+    list-style: none;
+}
+
+ul.writing li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75em;
+}
+
+/* English translation under a Korean title */
+li .en {
+    display: block;
+    margin-top: 0.05em;
+    color: var(--muted);
+    font-size: 0.8em;
+    line-height: 1.4;
+}
+
+a.en:link,
+a.en:visited {
+    color: var(--muted);
+}
+
+a.en:hover {
+    color: var(--fg);
+}
+
+ul.writing .entry {
+    min-width: 0;
+}
+
+ul.writing li[hidden] {
+    display: none;
+}
+
+ul.writing time {
+    flex: none;
+    color: var(--muted);
+    font-size: 0.85em;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+}
+
+ul.writing.collapsed {
+    cursor: pointer;
+}
+
+ul.writing .more {
+    flex: none;
+    white-space: nowrap;
+    margin-left: 0.5em;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.85em;
+    cursor: pointer;
+}
+
+.less {
+    display: block;
+    margin: 0.2em 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.85em;
+    cursor: pointer;
+}
+
+.less[hidden] {
+    display: none;
+}
+
+.less:hover,
+ul.writing .more:hover {
+    color: var(--fg);
+    text-decoration: underline;
+}
+
+footer {
+    margin-top: 3em;
+    color: var(--muted);
+    font-size: 0.85em;
+}
+
+/* Links */
+
+a:link,
+a:visited {
     text-decoration: none;
 }
 
-#outer {
+a:link {
+    color: var(--link);
+}
+
+a:visited {
+    color: var(--link-visited);
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.icons a:hover {
+    text-decoration: none;
+}
+
+/* Theme toggle: icon button (moon in light mode, sun in dark mode) */
+
+.toolbar {
     position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 5;
     display: flex;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
+    align-items: center;
+    gap: 0.5rem;
 }
 
-.mail {
-    color: #dc8100;
+.theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 1px solid var(--rule);
+    border-radius: 0.4rem;
+    color: var(--muted);
+    background: transparent;
+    cursor: pointer;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s;
 }
 
-.links {
-    margin: 0 auto;
+.theme-toggle:hover {
+    color: var(--fg);
+    background-color: var(--rule);
 }
 
-.link {
-    display: inline-block;
-    border: 3px solid transparent;
-    padding: 12px;
-    font-size: 20px;
-    border-radius: 4px;
-    width: 100%;
-    height: 60px;
+.theme-toggle svg {
+    width: 0.85rem;
+    height: 0.85rem;
 }
 
-.link-resume {
-    color: #5BB66F;
-    background-color: transparent;
+.theme-toggle .i-sun,
+:root[data-theme="dark"] .theme-toggle .i-moon {
+    display: none;
 }
 
-.link-resume:hover,
-.link-resume.active,
-.link-resume:active,
-.show>.link-resume.dropdown-toggle {
-    color: #fff;
-    background-color: #3d884d;
-    border-color: #77ab82;
+:root[data-theme="dark"] .theme-toggle .i-sun {
+    display: block;
 }
 
-.link-linkedin {
-    color: #0077b5;
-    background-color: transparent;
+/* Duck: walks slowly along the bottom of the page, left to right and back; links to the game.
+   It sits below the footer (not fixed), so it never covers the text. */
+
+.duck {
+    --duck-edge: 1.5rem;
+    --duck-width: 25px;
+    position: absolute;
+    left: var(--duck-edge);
+    bottom: 1rem;
+    z-index: 10;
+    line-height: 0;
+    animation: duck-walk 180s linear infinite;
 }
 
-.link-linkedin:hover,
-.link-linkedin.active,
-.link-linkedin:active,
-.show>.link-linkedin.dropdown-toggle {
-    color: #fff;
-    background-color: #0077b5;
-    border-color: #00a0dc;
+.duck img {
+    display: block;
+    width: auto;
+    height: 30px;
+    image-rendering: pixelated;
 }
 
-.link-github {
-    color: #bebdb8;
-    background-color: transparent;
+@keyframes duck-walk {
+    0% { left: var(--duck-edge); transform: scaleX(1); }
+    49.99% { left: calc(100% - var(--duck-edge) - var(--duck-width)); transform: scaleX(1); }
+    50% { left: calc(100% - var(--duck-edge) - var(--duck-width)); transform: scaleX(-1); }
+    100% { left: var(--duck-edge); transform: scaleX(-1); }
 }
 
-.link-github:hover,
-.link-github.active,
-.link-github:active,
-.show>.link-github.dropdown-toggle {
-    color: #fafbfc;
-    background-color: #393e42;
-    border-color: #7F8387;
+@media (max-width: 600px) {
+    /* Smaller type and roomier margins so the narrow column does not feel crowded. */
+    body {
+        font-size: 14px;
+        line-height: 1.55;
+    }
+
+    .duck {
+        --duck-edge: 1rem;
+        --duck-width: 22px;
+        bottom: 0.75rem;
+    }
+
+    .duck img {
+        height: 26px;
+    }
+
+    #wrapper {
+        padding: 3.5rem 1.6rem 2rem;
+    }
+
+
+    h2 {
+        margin: 1.8em 0 0.5em;
+        font-size: 1.15em;
+    }
+
+    p {
+        margin: 0.5em 0;
+    }
+
+    ul {
+        padding-left: 1em;
+    }
+
+    li {
+        margin: 0.45em 0;
+        line-height: 1.45;
+    }
+
+    details.directed > ul {
+        padding-left: 1.8em;
+    }
+
+    /* Let lines wrap naturally on narrow screens. */
+    br.br-wide {
+        display: none;
+    }
+
+    details.directed > summary {
+        flex-wrap: wrap;
+        row-gap: 0.1em;
+    }
+
+    details.directed .note {
+        flex-basis: 100%;
+        margin-left: 1.25em;
+    }
+
+    ul.writing li {
+        gap: 0.6em;
+    }
 }
 
-.link-blog {
-    color: #3db39e;
-    background-color: transparent;
-}
-
-.link-blog:hover,
-.link-blog.active,
-.link-blog:active,
-.show>.link-blog.dropdown-toggle {
-    color: #fff;
-    background-color: #3db39e;
-    border-color: #57b5a4;
+@media print {
+    .toolbar,
+    .duck {
+        display: none;
+    }
 }

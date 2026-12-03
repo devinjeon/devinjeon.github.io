@@ -1,73 +1,425 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://hyojun.me/">
     <link rel="shortcut icon" href="favicon.png">
     <title>Hyojun Jeon</title>
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta/css/bootstrap.min.css"
-        integrity="sha384-/Y6pD6FV/Vv2HJnA6t+vslU6fwYXjCFtcEpHbNJ0lyAFsXTsjBbfaDjzALeQsN6M" crossorigin="anonymous">
-    <link href="https://fonts.googleapis.com/css?family=Work+Sans" rel="stylesheet">
-    <link href='static/index.css' rel='stylesheet'>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-23YRHKVBTE"></script>
     <script>
+        // Theme: saved choice, else the system setting. Set before paint to avoid a flash.
+        (function () {
+            var saved = localStorage.getItem("theme");
+            var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+            document.documentElement.dataset.theme = dark ? "dark" : "light";
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="static/index.css">
+    <script>
+        // Analytics: production host only.
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-
-        gtag('config', 'G-23YRHKVBTE');
+        window.IS_PROD = location.hostname === "hyojun.me";
+        if (window.IS_PROD) {
+            var s = document.createElement("script");
+            s.async = true;
+            s.src = "https://www.googletagmanager.com/gtag/js?id=G-23YRHKVBTE";
+            document.head.appendChild(s);
+            gtag("js", new Date());
+            gtag("config", "G-23YRHKVBTE");
+        }
     </script>
 </head>
 
 <body>
-    <div id="outer">
-        <section>
-            <h1>Hyojun Jeon</h1>
-            <p>Contact &mdash; <a href="mailto:jeon@hyojun.me" class="mail">jeon@hyojun.me</a></p>
-            <ul class="links">
-                <li>
-                    <a href="https://hyojun.me/~resume" class="link link-resume">Résumé</a>
-                </li>
-                <li>
-                    <a href="https://www.linkedin.com/in/devinjeon" class="link link-linkedin">LinkedIn</a>
-                </li>
-                <li>
-                    <a href="https://github.com/devinjeon/" class="link link-github">GitHub</a>
-                </li>
-                <li>
-                    <a href="https://blog.hyojun.me" class="link link-blog">Blog</a>
-                </li>
-            </ul>
-        </section>
+    <nav class="toolbar" aria-label="Page options">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+            <svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M13.5 9.6A5.5 5.5 0 0 1 6.4 2.5a5.5 5.5 0 1 0 7.1 7.1z"/></svg>
+            <svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></g></svg>
+        </button>
+    </nav>
+
+    <a class="duck" href="https://hyojun.me/gogoduck/" data-event="game-gogoduck"
+        title="Go-Go! Duck Roulette - a random draw game with racing ducks" aria-label="Go-Go! Duck Roulette">
+        <img src="static/duck-walking.gif" alt="" width="25" height="30">
+    </a>
+
+    <div id="wrapper">
+        <header class="profile">
+            <img src="static/profile.png" alt="Pixel-art profile picture" width="64" height="64">
+            <div class="profile-detail">
+                <span class="name" data-text="name">Hyojun Jeon</span>
+                <small><a href="mailto:jeon@hyojun.me" data-event="email">jeon@hyojun.me</a></small>
+                <div class="icons">
+                    <a href="https://github.com/devinjeon" aria-label="GitHub" title="GitHub" data-event="github">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/devinjeon" aria-label="LinkedIn" title="LinkedIn" data-event="linkedin">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M13.63 0H2.37A2.37 2.37 0 000 2.37v11.26A2.37 2.37 0 002.37 16h11.26A2.37 2.37 0 0016 13.63V2.37A2.37 2.37 0 0013.63 0zM4.94 13.6H2.6V6h2.34v7.6zM3.77 4.96a1.36 1.36 0 110-2.72 1.36 1.36 0 010 2.72zM13.6 13.6h-2.34V9.9c0-.88-.02-2.02-1.23-2.02-1.23 0-1.42.96-1.42 1.95v3.77H6.27V6h2.25v1.04h.03c.31-.59 1.08-1.22 2.22-1.22 2.37 0 2.81 1.56 2.81 3.6v4.18z"/></svg>
+                    </a>
+                    <a href="https://blog.hyojun.me" aria-label="Blog" title="Blog" data-event="blog">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 1.5A1.5 1.5 0 013.5 0h9A1.5 1.5 0 0114 1.5v13a1.5 1.5 0 01-1.5 1.5h-9A1.5 1.5 0 012 14.5v-13zM4.5 3a.5.5 0 000 1h7a.5.5 0 000-1h-7zm0 2.5a.5.5 0 000 1h7a.5.5 0 000-1h-7zm0 2.5a.5.5 0 000 1h7a.5.5 0 000-1h-7zm0 2.5a.5.5 0 000 1h4a.5.5 0 000-1h-4z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="intro">
+                <h2 data-text="introduce">Introduce</h2>
+                <p data-text="intro1"></p>
+                <p data-text="intro2"></p>
+                <p data-text="intro3"></p>
+                <p data-text="intro4"></p>
+            </section>
+
+            <section>
+                <h2 data-text="talks">Talks</h2>
+                <ul id="talks"></ul>
+                <details class="directed">
+                    <summary><span class="label" data-text="directed">Directed</span> <span class="note" data-text="directedNote"></span></summary>
+                    <ul id="directed"></ul>
+                </details>
+            </section>
+
+            <section>
+                <h2 data-text="writing">Writing</h2>
+                <ul class="writing" id="writing"></ul>
+                <button type="button" class="less" id="writing-less" hidden></button>
+                <p data-text="moreBlog"></p>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2017&ndash;2026, <span data-text="name">Hyojun Jeon</span></p>
+        </footer>
     </div>
-    <script type="text/javascript" src="https://wcs.naver.net/wcslog.js"></script>
-    <script type="text/javascript">
-        if (!wcs_add) var wcs_add = {};
-        wcs_add["wa"] = "3c9116c5b7efc0";
-        wcs_do();
-    </script>
+
     <script>
-        function addEvent(selector, label) {
-            var elements = document.querySelectorAll(selector);
-            for (var i = 0; i < elements.length; i++) {
-                elements[i].addEventListener('click', function () {
-                    gtag('event', 'click', {
-                        'event_category': 'outbound',
-                        'event_label': label,
-                        'transport_type': 'beacon'
-                    });
+        (function () {
+            var root = document.documentElement;
+
+            // ---- Content -------------------------------------------------------------
+            // Talk and post titles follow the English résumé (resume.hyojun.me).
+            // Items missing from the résumé were translated here.
+
+            var TEXT = {
+                name: "Hyojun Jeon",
+                introduce: "Introduce",
+                intro1: 'I am a software engineer at <span class="co co-naver">NAVER Cloud</span>,<br class="br-wide">'
+                    + ' leading the team that develops an MLOps platform for large GPU clusters.',
+                intro2: "I enjoy digging into how systems work underneath, sharing what I learn,<br class=\"br-wide\">"
+                    + " and mentoring engineers.",
+                intro3: function (year) {
+                    var words = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"];
+                    var suffix = (year % 100 >= 11 && year % 100 <= 13) ? "th" : ({ 1: "st", 2: "nd", 3: "rd" }[year % 10] || "th");
+                    return "Outside of work, I am a " + (words[year - 1] || year + suffix) + "-year CrossFitter.";
+                },
+                intro4: 'My résumé is <a href="https://resume.hyojun.me" data-event="resume">here</a>.',
+                talks: "Talks",
+                directed: "Directed",
+                directedNote: "(Talks by my team members, which I directed or mentored.)",
+                writing: "Writing",
+                moreBlog: 'More on my <a href="https://blog.hyojun.me" data-event="blog-more">blog</a>.',
+                showMore: "Show more",
+                showLess: "Show less"
+            };
+
+            // Each item: the original title ("title") and, for Korean talks and posts, an English
+            // translation shown small underneath ("en"). English titles follow the English résumé
+            // (resume.hyojun.me); items missing from it were translated here.
+            // "enHref" makes the English line a link to an English edition.
+
+            var TALKS = [
+                { event: "talk-dan24", href: "https://dan.naver.com/24/sessions/599", at: "DAN24",
+                  title: "HyperCLOVA X, MLOps로 Hyperscale AI 개발의 새로운 장을 열다",
+                  en: "HyperCLOVA X: Pioneering Hyperscale AI Development through MLOps" },
+                { event: "talk-k8s-korea-2022", href: "https://blog.deepdivers.dev/kubernetes-scheduler/1", at: "Kubernetes Korea Group 2022",
+                  title: "Kubernetes 스케줄러 동작 원리와 Scheduling Framework 이해",
+                  en: "Understanding the Kubernetes Scheduler: How It Works and the Scheduling Framework" },
+                { event: "talk-ndc19", href: "https://hyojun.me/~ndc19", at: "NDC 2019",
+                  title: "좋은 로그란 무엇인가?: 좋은 로그를 위해 고려해야 할 것들",
+                  en: "What Makes Good Logs? Considerations for Logging" },
+                { event: "talk-ndc18", href: "https://hyojun.me/~ndc18", at: "NDC 2018",
+                  title: "야생의 땅 듀랑고의 데이터 엔지니어링 이야기: 로그 시스템 구축 경험 공유",
+                  en: "Data Engineering in Durango: Wild Lands — Building the Log System" }
+            ];
+
+            var DIRECTED = [
+                { event: "talk-engday2026", href: "https://www.youtube.com/watch?v=bbIkpqdsKQg", at: "NAVER Engineering Day 2026",
+                  title: "GPU 노드 검증 자동화: 상시 점검부터 부하 검증까지",
+                  en: "Automating GPU Node Validation: From Continuous Monitoring to Load Testing" },
+                { event: "talk-dan25", href: "https://dan.naver.com/25/sessions/679", at: "DAN25",
+                  title: "MLXP: GPU 효율화를 선도하는 대규모 MLOps 플랫폼",
+                  en: "MLXP: A Large-Scale MLOps Platform Driving GPU Efficiency" },
+                { event: "talk-engday2024-dns", href: "https://d2.naver.com/helloworld/2905424", at: "NAVER Engineering Day 2024",
+                  title: "Kubernetes에서 DNS 다루는 방법 - 도메인을 찾아서",
+                  en: "Handling DNS in Kubernetes: In Search of the Domain" },
+                { event: "talk-deview2023", href: "https://deview.kr/2023/sessions/550", at: "DEVIEW 2023",
+                  title: "NSML: 대규모 HPC 클러스터의 효율적 활용을 위한 Scheduler, Monitoring, Diagnostics",
+                  en: "NSML: Scheduler, Monitoring, and Diagnostics for Efficient Use of Large-Scale HPC Clusters" },
+                { event: "talk-k8s-korea-2022-cilium", href: "https://speakerdeck.com/hadaney/ebpfwa-hamgge-ihaehaneun-cilium-neteuweoking", at: "Kubernetes Korea Group 2022",
+                  title: "eBPF와 함께 이해하는 Cilium 네트워킹",
+                  en: "Understanding Cilium Networking with eBPF" }
+            ];
+
+            // Newest first.
+            var WRITING = [
+                { event: "post-nsml-scheduler-2", date: "2022-10",
+                  href: "https://web.archive.org/web/20241112201236/https://engineering.clova.ai/posts/2022/10/nsml-scheduler-part-2",
+                  title: "NSML - 맞춤형 스케줄러 개발기",
+                  en: "NSML - Custom Kubernetes Scheduler Development" },
+                { event: "post-nsml-scheduler-1", date: "2022-08",
+                  href: "https://web.archive.org/web/20250521101507/https://engineering.clova.ai/posts/2022/08/nsml-scheduler-part-1",
+                  title: "NSML - 분산 학습 플랫폼의 스케줄링 요구 사항과 해결 방안",
+                  en: "NSML - Scheduling Requirements and Solutions for Distributed Learning Platforms" },
+                { event: "post-nsml-k8s", date: "2022-07",
+                  href: "https://web.archive.org/web/20250321002717/https://engineering.clova.ai/posts/2022/07/nsml-k8s-based-platform",
+                  title: "NSML - 쿠버네티스 기반 분산 학습 플랫폼 구성",
+                  en: "NSML - Building a Kubernetes-Based Distributed Learning Platform" },
+                { event: "post-nsml-infra", date: "2022-06",
+                  href: "https://web.archive.org/web/20250117003658/https://engineering.clova.ai/posts/2022/06/nsml-components-and-infra",
+                  title: "NSML - AI 분산 학습 플랫폼 요소 및 인프라",
+                  en: "NSML - Platform components and infrastructure for AI distributed training",
+                  enHref: "https://web.archive.org/web/20260811015956/https://engineering.clova.ai/en/posts/2022/09/nsml-components-and-infra" },
+                { event: "post-help-sibling", date: "2022-05", href: "https://blog.hyojun.me/10",
+                  title: "개발자가 되려는 동생을 어떻게 도와줄 수 있을까",
+                  en: "How Can I Help My Sibling Who Wants to Become a Developer?" },
+                { event: "post-k8s-network-2", date: "2021-04", href: "https://hyojun.me/~k8s-network-2",
+                  title: "Kubernetes 네트워크 이해하기 (2) : 서비스 개념과 동작 원리",
+                  en: "Understanding Kubernetes Networking (2): Kubernetes Service Concepts and Internals" },
+                { event: "post-k8s-network-1", date: "2021-04", href: "https://hyojun.me/~k8s-network-1",
+                  title: "Kubernetes 네트워크 이해하기 (1) : 컨테이너 네트워크부터 CNI까지",
+                  en: "Understanding Kubernetes Networking (1): From Container Networking to CNI" },
+                { event: "post-k8s-pod", date: "2021-03", href: "https://hyojun.me/~k8s-pod-internal",
+                  title: "Container 부터 다시 살펴보는 Kubernetes Pod 동작 원리",
+                  en: "Kubernetes Pod internals with the fundamentals of Containers",
+                  enHref: "https://hyojun.me/~k8s-pod-internal-en" },
+                { event: "post-zombie-reaping", date: "2021-01", href: "https://blog.hyojun.me/5",
+                  title: "Zombie process reaping 에 대하여, Container에서 고려할 부분들",
+                  en: "On Zombie Process Reaping: What to Consider in Containers" },
+                { event: "post-docker-deprecation", date: "2021-01", href: "https://blog.hyojun.me/4",
+                  title: "Kubernetes의 Docker container runtime 지원 중단에 대하여",
+                  en: "On Kubernetes Deprecating the Docker Container Runtime" }
+            ];
+
+            // ---- Helpers -------------------------------------------------------------
+
+            // Smoothly change an element's height from its current size to its natural size
+            // (or to 0 when closing), then hand control back to normal layout.
+            function animateHeight(el, from, to, done) {
+                el.style.overflow = "hidden";
+                el.style.height = from + "px";
+                el.offsetHeight; // commit the start height before transitioning
+                el.style.transition = "height 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.35s ease";
+                el.style.height = to + "px";
+                var token = el._anim = {};
+                var finish = function (e) {
+                    if (e && (e.target !== el || e.propertyName !== "height")) return;
+                    el.removeEventListener("transitionend", finish);
+                    if (el._anim !== token) return; // a newer animation took over
+                    el._anim = null;
+                    el.style.transition = el.style.height = el.style.overflow = "";
+                    if (done) done();
+                };
+                el.addEventListener("transitionend", finish);
+                setTimeout(finish, 500); // in case transitionend never fires
+            }
+
+            function link(href, event, text) {
+                var a = document.createElement("a");
+                a.href = href;
+                a.dataset.event = event;
+                a.textContent = text;
+                return a;
+            }
+
+            function crossfitYear() {
+                var since = [2025, 8]; // started August 2025
+                var now = new Date();
+                var months = (now.getFullYear() - since[0]) * 12 + (now.getMonth() + 1 - since[1]);
+                return Math.floor(Math.max(months, 0) / 12) + 1;
+            }
+
+            // The English line under a Korean title: a link when an English edition exists.
+            function englishLine(item) {
+                var el;
+                if (item.enHref) {
+                    el = link(item.enHref, item.event + "-en", item.en + " (English)");
+                } else {
+                    el = document.createElement("span");
+                    el.textContent = item.en;
+                }
+                el.className = "en";
+                return el;
+            }
+
+            function renderTalks(id, list) {
+                var ul = document.getElementById(id);
+                ul.textContent = "";
+                list.forEach(function (t) {
+                    var li = document.createElement("li");
+                    li.appendChild(link(t.href, t.event, t.at + " - " + t.title));
+                    if (t.en) li.appendChild(englishLine(t));
+                    ul.appendChild(li);
                 });
             }
-        }
 
-        addEvent('.mail', 'email');
-        addEvent('.link-resume', 'resume');
-        addEvent('.link-linkedin', 'linkedin');
-        addEvent('.link-github', 'github');
-        addEvent('.link-blog', 'blog');
+            // Writing: the first lines in full, the next one cut halfway with "..." and a
+            // "Show more" button; a click anywhere on the list shows everything.
+            var FULL_LINES = 2;
+            var writingOpen = false;
+
+            function renderWriting() {
+                var ul = document.getElementById("writing");
+                ul.textContent = "";
+                var items = WRITING;
+
+                items.forEach(function (w, i) {
+                    var li = document.createElement("li");
+                    var time = document.createElement("time");
+                    time.dateTime = w.date;
+                    time.textContent = w.date.replace("-", ".");
+                    var body = document.createElement("div");
+                    body.className = "entry";
+                    var a = link(w.href, w.event, w.title);
+                    body.appendChild(a);
+                    li.appendChild(time);
+                    li.appendChild(body);
+
+                    var cut = !writingOpen && items.length > FULL_LINES + 1;
+                    if (w.en && !(cut && i === FULL_LINES)) body.appendChild(englishLine(w));
+
+                    if (cut) {
+                        if (i === FULL_LINES) {
+                            var chars = Array.from(w.title);
+                            a.textContent = chars.slice(0, Math.ceil(chars.length / 2)).join("").trimEnd() + "...";
+                            var more = document.createElement("button");
+                            more.type = "button";
+                            more.className = "more";
+                            more.textContent = TEXT.showMore;
+                            body.appendChild(more);
+                        } else if (i > FULL_LINES) {
+                            li.hidden = true;
+                        }
+                    }
+                    ul.appendChild(li);
+                });
+                ul.classList.toggle("collapsed", !writingOpen && items.length > FULL_LINES + 1);
+                var less = document.getElementById("writing-less");
+                less.textContent = TEXT.showLess;
+                less.hidden = !writingOpen;
+            }
+
+            document.getElementById("writing").addEventListener("click", function (e) {
+                if (!this.classList.contains("collapsed")) return;
+                e.preventDefault();
+                var ul = this;
+                var from = ul.offsetHeight;
+                writingOpen = true;
+                renderWriting();
+                var to = ul.scrollHeight;
+                ul.querySelectorAll("li").forEach(function (li, i) {
+                    if (i < FULL_LINES) return;
+                    li.classList.add("reveal");
+                    li.style.animationDelay = Math.min((i - FULL_LINES) * 25, 250) + "ms";
+                });
+                animateHeight(ul, from, to);
+            }, true);
+
+            document.getElementById("writing-less").addEventListener("click", function () {
+                var ul = document.getElementById("writing");
+                var from = ul.offsetHeight;
+                writingOpen = false;
+                renderWriting();
+                var to = ul.scrollHeight;
+                animateHeight(ul, from, to);
+                // Keep the section in view when the list shrinks above the viewport.
+                var top = ul.parentNode.getBoundingClientRect().top;
+                if (top < 0) ul.parentNode.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+
+            // Directed: animate the list open and closed instead of jumping.
+            var directed = document.querySelector("details.directed");
+            var directedList = document.getElementById("directed");
+            directed.querySelector("summary").addEventListener("click", function (e) {
+                e.preventDefault();
+                if (directed.dataset.busy) return;
+                directed.dataset.busy = "1";
+                if (!directed.open) {
+                    directed.open = true;
+                    animateHeight(directedList, 0, directedList.scrollHeight, function () { delete directed.dataset.busy; });
+                } else {
+                    directed.classList.add("closing");
+                    animateHeight(directedList, directedList.offsetHeight, 0, function () {
+                        directed.open = false;
+                        directed.classList.remove("closing");
+                        delete directed.dataset.busy;
+                    });
+                }
+            });
+
+            // ---- Render --------------------------------------------------------------
+
+            document.querySelectorAll("[data-text]").forEach(function (el) {
+                var v = TEXT[el.dataset.text];
+                el.innerHTML = typeof v === "function" ? v(crossfitYear()) : v;
+            });
+            renderTalks("talks", TALKS);
+            renderTalks("directed", DIRECTED);
+            renderWriting();
+
+            // ---- Theme ---------------------------------------------------------------
+
+            document.getElementById("theme-toggle").addEventListener("click", function () {
+                var next = root.dataset.theme === "dark" ? "light" : "dark";
+                root.classList.add("theme-transition");
+                root.dataset.theme = next;
+                localStorage.setItem("theme", next);
+            });
+
+            // ---- Duck: a constant slow walking speed whatever the screen width -------
+
+            var DUCK_SPEED = 4; // px per second
+            var duck = document.querySelector(".duck");
+            function setDuckPace() {
+                var rem = parseFloat(getComputedStyle(root).fontSize);
+                var edgeRem = parseFloat(getComputedStyle(duck).getPropertyValue("--duck-edge"));
+                var edge = duck.getBoundingClientRect().width + 2 * edgeRem * rem;
+                var distance = Math.max(root.clientWidth - edge, 1);
+                duck.style.animationDuration = (2 * distance / DUCK_SPEED) + "s";
+            }
+            setDuckPace();
+            window.addEventListener("resize", setDuckPace);
+
+            // ---- Analytics: outbound clicks (links are re-rendered, so delegate) -----
+
+            document.addEventListener("click", function (e) {
+                var a = e.target.closest && e.target.closest("a[data-event]");
+                if (!a || e.defaultPrevented || !window.IS_PROD) return;
+                gtag("event", "click", {
+                    event_category: "outbound",
+                    event_label: a.dataset.event,
+                    transport_type: "beacon"
+                });
+            });
+        })();
+    </script>
+    <script>
+        if (window.IS_PROD) {
+            var w = document.createElement("script");
+            w.src = "https://wcs.naver.net/wcslog.js";
+            w.onload = function () {
+                if (!window.wcs_add) window.wcs_add = {};
+                wcs_add["wa"] = "3c9116c5b7efc0";
+                wcs_do();
+            };
+            document.body.appendChild(w);
+        }
     </script>
 </body>
-
 </html>
